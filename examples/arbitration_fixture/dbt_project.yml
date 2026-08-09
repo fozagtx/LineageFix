@@ -1,0 +1,11 @@
+name: lineagefix_arbitration_fixture
+version: '1.0'
+config-version: 2
+
+profile: lineagefix_arbitration_fixture
+
+model-paths: [models]
+
+models:
+  lineagefix_arbitration_fixture:
+    +materialized: view

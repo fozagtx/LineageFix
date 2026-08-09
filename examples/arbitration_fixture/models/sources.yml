@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: commerce
+    description: Source relation whose checked-in contract is used by the arbitration fixture.
+    schema: raw
+    tables:
+      - name: orders
+        description: Order records consumed by the downstream fixture model.
+        columns:
+          - name: order_id
+            description: Stable order identifier.
+            data_type: bigint
+            constraints:
+              - type: not_null
+          - name: customer_id
+            description: Stable customer identifier.
+            data_type: bigint
+            constraints:
+              - type: not_null
+          - name: order_total_cents
+            description: Order total in cents.
+            data_type: bigint
+            constraints:
+              - type: not_null

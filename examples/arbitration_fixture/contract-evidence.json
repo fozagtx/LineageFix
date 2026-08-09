@@ -1,0 +1,25 @@
+{
+  "fixture": "arbitration_fixture",
+  "purpose": "Checked-in contract evidence for Change Contract Arbitration.",
+  "source": {
+    "unique_id": "source.lineagefix_arbitration_fixture.commerce.orders",
+    "name": "commerce.orders",
+    "columns": {
+      "order_id": {"data_type": "bigint", "not_null": true},
+      "customer_id": {"data_type": "bigint", "not_null": true},
+      "order_total_cents": {"data_type": "bigint", "not_null": true}
+    }
+  },
+  "downstream": [
+    {
+      "unique_id": "model.lineagefix_arbitration_fixture.order_totals",
+      "path": "models/order_totals.sql",
+      "references": ["order_id", "customer_id", "order_total_cents"]
+    }
+  ],
+  "evidence": {
+    "datahub": "External lineage evidence identifies downstream assets when a configured DataHub integration is available.",
+    "dbt_contract": "models/sources.yml declares the source columns and constraints used by this fixture.",
+    "repository_usage": "models/order_totals.sql explicitly references order_total_cents through source('commerce', 'orders')."
+  }
+}
