@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Backend (`backend/`, Python 3.9+, venv at `backend/.venv`):
+Backend (`backend/`, Python 3.10+, venv at `backend/.venv`):
 
 ```bash
 cd backend
 source .venv/bin/activate                      # existing venv
-python -m pip install -e ".[datahub,test]"     # datahub extra is optional but readiness fails without it
+python -m pip install -e ".[datahub,test]"     # 3.10+ required; on 3.9 the datahub extra silently resolves to nothing
 pytest                                          # addopts = -q, testpaths = tests
 pytest tests/test_planner.py::test_name         # single test
 uvicorn app.main:app --reload                   # dev server on :8000

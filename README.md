@@ -59,7 +59,7 @@ For component boundaries and safety rules, see [docs/architecture.md](docs/archi
 
 ## Prerequisites
 
-- Python 3.9 or newer
+- Python 3.10 or newer (`acryl-datahub` does not support 3.9)
 - Node.js and pnpm 10.15.1
 - A reachable DataHub deployment and access token for live lineage
 - A GitHub token for the planned repository integration
@@ -73,11 +73,14 @@ For component boundaries and safety rules, see [docs/architecture.md](docs/archi
 
 ```bash
 cd backend
-python -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[datahub,test]"
 uvicorn app.main:app --reload
 ```
+
+> [!IMPORTANT]
+> Use Python 3.10 or newer. On 3.9 the `datahub` extra resolves to nothing and installs silently without the SDK, so lineage reads fail at runtime rather than at install time.
 
 Endpoints: `GET /health`, `GET /readiness`, `POST /collect`, `POST /analyze`.
 
@@ -148,7 +151,8 @@ Overall readiness `status` reflects DataHub and GitHub only, because `POST /anal
 
 ## Troubleshooting
 
-- **`/analyze` returns `not_ready`.** DataHub or GitHub configuration is missing or the DataHub package is not installed (`pip install -e ".[datahub]"`). Ready means "configured", not "reachable or authorized"; the check does not contact either service.
+- **`/analyze` returns `not_ready`.** DataHub or GitHub configuration is missing, or the DataHub SDK is absent. Ready means "configured", not "reachable or authorized"; the check does not contact either service.
+- **`acryl-datahub` is missing after installing the extra.** The venv is on Python 3.9. The dependency requires 3.10 or newer, so pip resolves the extra to nothing and reports success. Check with `python -V` and `pip show acryl-datahub`.
 - **`/collect` returns `not_ready`.** `LINEAGEFIX_DBT_PROJECT_DIR` is unset, is not a directory, contains no `dbt_project.yml`, or PyYAML is missing.
 - **`app` cannot be imported in tests.** The package must be installed editable. `pip install .` without `-e` leaves a stale copy in `site-packages` that shadows the source tree.
 - **Column usage looks over-counted.** Counting is word-boundary matching after comment stripping, so a column name used as an alias or string literal can inflate the count. That bias is deliberate: it can push a decision toward `conflicted`, never toward `safe`.
