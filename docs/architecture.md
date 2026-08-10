@@ -2,7 +2,7 @@
 
 ## Purpose
 
-LineageFix reviews database schema changes through Change Contract Arbitration. The arbiter compares three evidence sources before it considers a repair:
+LineageFix reviews database schema changes before they reach production. The arbiter compares three evidence sources before it considers a repair:
 
 1. **DataHub**: bounded downstream lineage for the affected dataset, when a configured DataHub integration is available.
 2. **dbt contract**: the checked-in source schema contract, including declared column types and constraints.
@@ -10,7 +10,7 @@ LineageFix reviews database schema changes through Change Contract Arbitration. 
 
 The result is a review decision with preserved evidence. Repair eligibility is determined separately by policy. Repository writes remain subject to validation and human review.
 
-## Change Contract Arbitration
+## How arbitration works
 
 ```text
 Before/after schema

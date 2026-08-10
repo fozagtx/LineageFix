@@ -36,7 +36,7 @@ Fixture sanity check (from repo root) is documented in `README.md`; it verifies 
 
 ## Architecture
 
-LineageFix classifies a database schema change, then decides whether an automatic dbt repair is defensible. The decision is called **Change Contract Arbitration**: it requires agreement between three independent evidence sources before it will propose anything.
+LineageFix classifies a database schema change, then decides whether an automatic dbt repair is defensible. It requires agreement between three independent evidence sources before it will propose anything.
 
 ### Request pipeline
 
